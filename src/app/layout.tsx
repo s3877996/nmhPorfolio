@@ -5,13 +5,13 @@ import { Inter } from "next/font/google";
 // alias imports
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/navbar"; // Đảm bảo đường dẫn này đúng với vị trí file navbar của bạn
-
+import { Footer } from "@/components/footer"; // Đảm bảo đường dẫn này đúng với vị trí file footer của bạn
 // relative imports
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Huyen.BA | Portfolio",
-  description: "Portfolio of Nguyen Thi Thu Huyen - Junior Business Analyst",
+  title: "NgMinhHien | Portfolio",
+  description: "Portfolio of Nguyen Minh Hien - Junior Business Analyst",
 };
 
 const inter = Inter({ subsets: ["latin"] });
@@ -40,6 +40,7 @@ export default function RootLayout({
         </main>
 
         {/* Bạn có thể thêm <Footer /> ở đây sau này */}
+        <Footer />
       </body>
     </html>
   );

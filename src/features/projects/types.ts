@@ -1,47 +1,13 @@
-// // src/features/projects/types.ts
-
-// export interface Project {
-//   slug: string;
-//   title: string;
-//   type: string;
-//   description: string;
-
-//   metrics: {
-//     bpmn: number;
-//     screens: number;
-//     actors?: number;
-//     testCases?: number;
-//   };
-
-//   tags: string[];
-
-//   sections: {
-//     overview: string;
-//     artifacts: string;
-//     mockups: string;
-//     outcome: string;
-//   };
-
-//   // Optional (để scale sau này)
-//   images?: {
-//     bpmn?: string[];
-//     ui?: string[];
-//     flow?: string;
-//   };
-
-//   tools?: string[];
-// }
-// src/features/projects/types.ts
-
 /* ================= BASE TYPES ================= */
 
 export type Metric = {
   label: string;
-  value: number;
+  value: number | string;
 };
 
 export type ArtifactItem = {
   title: string;
+  externalLink?: string;
   description?: string;
   images?: string[];
   files?: string[];
@@ -60,17 +26,21 @@ export type Project = {
   teamSize?: number;
 
   shortDescription: string;
+  longDescription: string;
   heroImage?: string;
 
   tags: string[];
   tools: string[];
 
-  /* ===== METRICS (FOR HOME + CARD) ===== */
+  /* ===== METRICS ===== */
   metrics: {
     bpmn?: number;
+    usecases?: number;
     screens?: number;
     actors?: number;
     testCases?: number;
+    features?: number;
+    modules?: number;
   };
 
   /* ===== BUSINESS CONTEXT ===== */
@@ -92,28 +62,26 @@ export type Project = {
     steps: {
       name: string;
       description: string;
-
-      // 🔥 VERY IMPORTANT (BA thinking)
-      output?: string[]; // bạn tạo ra gì ở step này
-      artifacts?: string[]; // link tới artifact type (bpmn/ui/docs)
+      output?: string[];
+      artifacts?: string[];
     }[];
   };
 
   /* ===== ARTIFACTS (PROOF) ===== */
   artifacts: {
     bpmn?: ArtifactItem;
+    usecases?: ArtifactItem;
     ui?: ArtifactItem;
     documents?: ArtifactItem;
     dataModel?: ArtifactItem;
     flow?: ArtifactItem;
+    prototype?: ArtifactItem;
   };
 
   /* ===== OUTCOME ===== */
   outcome: {
     impact: string[];
     businessValue?: string[];
-
-    // optional for detail page only
     highlights?: Metric[];
   };
 };

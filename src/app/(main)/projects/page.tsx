@@ -1,93 +1,91 @@
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Link, ChevronRight } from "lucide-react";
 import { PROJECTS } from "@/features/projects/constants";
 import { ProjectCard } from "@/features/projects/components/project-card";
+import { Button } from "@/components/ui/button";
 
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* 1. ARCHIVE HEADER - Minimalist & Bold */}
-      <section className="relative pt-20 pb-16 border-b border-slate-100 overflow-hidden">
-        {/* Subtle Background Pattern */}
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:32px_32px] opacity-20" />
-        
-        <div className="container max-w-6xl mx-auto px-4">
-          <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-left-8 duration-1000">
+    <div className="min-h-screen bg-white pb-20 font-sans selection:bg-[#9fe870] selection:text-[#163300]">
+      {/* 1. HERO SECTION - Scaled for Laptop (Đồng bộ 100%) */}
+      <section className="pt-20 pb-12">
+        <div className="container max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6"
+          >
             <div className="flex items-center gap-3">
-              <div className="h-1.5 w-10 bg-[#286181] rounded-full" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
+              <div className="h-1 w-10 bg-[#0e0f0c] rounded-full" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#868685]">
                 Portfolio Archive
               </span>
             </div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1]">
-              Hành trình <br />
-              <span className="text-[#286181]">Phân tích & Giải pháp</span>
+
+            {/* Chữ thẳng, size 4xl/6xl theo đúng yêu cầu */}
+            <h1 className="text-4xl md:text-6xl font-extrabold text-[#0e0f0c] leading-[1.1] tracking-tight uppercase">
+              Delivery Journey <br />
+              <span className="text-[#9fe870]">From Analysis to Solution Delivery</span>
             </h1>
-            
-            <p className="text-lg text-slate-500 max-w-2xl leading-relaxed">
-              Từ việc khơi gợi yêu cầu (Elicitation) đến hiện thực hóa thành các Artifacts (SRS, BPMN, UI Mockups). 
-              Đây là tập hợp các Case Study thực tế tôi đã thực hiện tại HONEYNET và SPT.
+
+            <p className="text-[#454745] max-w-xl text-base md:text-lg font-medium leading-relaxed">
+              Turning stakeholder needs into structured artifacts and production-ready solutions — with real-world case studies. 
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-    {/* 2. PROJECT LIST SECTION */}
-    <section className="bg-slate-50/50 py-16 md:py-24">
-      <div className="container max-w-6xl mx-auto px-4">
-        
-        {/* Real Information Header - Thay thế cho Virtual Filters */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-12 pb-6 border-b border-slate-200/60 animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <div className="flex items-center gap-4">
-            <div className="flex -space-x-2">
-              {/* Một chút chi tiết nhỏ giúp UI nhìn "xịn" hơn */}
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center overflow-hidden">
-                  <div className="w-full h-full bg-[#286181]/10 flex items-center justify-center">
-                      <span className="text-[10px] font-bold text-[#286181]">0{i}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="text-sm font-semibold text-slate-900">
-              Hiển thị tất cả <span className="text-[#286181]">{PROJECTS.length} dự án</span> tiêu biểu
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5dcaa5] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5dcaa5]"></span>
-            </span>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">
-              Cập nhật: Tháng 4, 2026
-            </span>
-          </div>
+      {/* 3. FEATURED PROJECTS */}
+      <section className="container max-w-6xl mx-auto px-6 pt-24">
+        <div className="flex items-end justify-between mb-12">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            className="space-y-4"
+          >
+            <h2 className="text-4xl md:text-5xl font-black text-[#0e0f0c] tracking-tight uppercase">Featured Work</h2>
+            <p className="text-[#454745] max-w-4xl-md font-medium text-lg">From Government Digital Transformation to AI-powered products.</p>
+          </motion.div>
+          <Link href="/projects" className="group hidden md:flex items-center gap-1 text-sm font-black text-[#0e0f0c] hover:text-[#9fe870] transition-colors uppercase tracking-wide">
+            All Projects
+            <motion.div animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
+              <ChevronRight className="w-5 h-5" />
+            </motion.div>
+          </Link>
         </div>
 
-        {/* Grid System - Giữ nguyên logic hiển thị hết */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {PROJECTS.map((project, index) => (
-            <div 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {PROJECTS.slice(0, 3).map((project, i) => (
+            <motion.div
               key={project.slug}
-              className="animate-in fade-in slide-in-from-bottom-12 fill-mode-both duration-700"
-              style={{ animationDelay: `${index * 100}ms` }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: i * 0.1 }}
             >
               <ProjectCard project={project} />
-            </div>
+            </motion.div>
           ))}
         </div>
+      </section>
 
-        {/* Footer Section */}
-        <div className="mt-20 text-center">
-          <div className="inline-block p-[1px] rounded-full bg-gradient-to-r from-transparent via-slate-200 to-transparent w-full max-w-lg mb-8" />
-          <p className="text-sm text-slate-400 font-medium">
-            Bạn muốn tìm hiểu sâu hơn về một quy trình cụ thể? <br className="hidden md:block" /> 
-            Hãy nhấn vào từng dự án để xem tài liệu chi tiết.
-          </p>
+      {/* 3. CALL TO ACTION - Compact Edition (Đồng bộ style) */}
+      <section className="container max-w-6xl mx-auto px-6 pt-24">
+        <div className="bg-[#9fe870] rounded-[32px] p-10 md:p-16 flex flex-col items-center text-center space-y-6 shadow-xl">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#163300] leading-tight uppercase tracking-tight">
+            Ready to build <br /> better systems?
+          </h2>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Button className="bg-[#163300] text-[#9fe870] hover:bg-[#0e0f0c] hover:text-white rounded-full h-14 px-10 text-[10px] font-bold uppercase tracking-widest transition-all shadow-lg">
+              Discuss a Project <ArrowUpRight className="ml-2 w-4 h-4" />
+            </Button>
+          </motion.div>
         </div>
-      </div>
-    </section>
+      </section>
     </div>
   );
 }

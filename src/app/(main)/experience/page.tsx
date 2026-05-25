@@ -1,269 +1,193 @@
 "use client";
 
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Briefcase,
   GraduationCap,
-  Calendar,
   CheckCircle2,
+  Zap,
+  ArrowUpRight,
 } from "lucide-react";
-
-/* ================= DATA ================= */
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 const TIMELINE_DATA = [
   {
-    id: "honeynet",
-    type: "work",
+    id: "hnn",
+    type: "Work",
     role: "IT Business Analyst",
-    organization: "HONEYNET.,JSC",
-    time: "05/2025 - Present",
-    icon: Briefcase,
-
-    summary:
-      "Chuyển đổi yêu cầu nghiệp vụ thành tài liệu hệ thống và thiết kế giúp team dev triển khai chính xác và giảm rework.",
-
-    responsibilities: [
-      "Thu thập & làm rõ yêu cầu với stakeholders",
-      "Phân tích nghiệp vụ và xác định scope",
-      "Hỗ trợ UAT và đào tạo người dùng",
-    ],
-
-    deliverables: [
-      "BPMN flows",
-      "SRS documentation",
-      "Wireframes / UI mockups",
-      "User Guide",
-    ],
-
+    organization: "HONEYNET., JSC",
+    time: "2025 – Present",
+    icon: Zap,
+    summary: "Leading requirements and delivery for government digital transformation projects, including web portals and social welfare applications.",
     impact: [
-      "Giảm ambiguity trong yêu cầu",
-      "Giúp dev implement đúng ngay từ đầu",
-      "Tăng tốc độ align giữa business & tech",
+      "Aligned stakeholders early & reduced ambiguity",
+      "BPMN Process Modeling & SRS Documentation",
+      "Led UAT & smooth product adoption",
     ],
-
-    metrics: {
-      flows: 11,
-      screens: 35,
-      actors: 6,
-    },
-
-    tags: ["BPMN", "Figma", "UAT", "Agile"],
+    tags: ["Gov-Tech", "BPMN", "Wireframing"],
   },
-
   {
-    id: "vanlang",
-    type: "education",
-    role: "Bachelor of MIS",
-    organization: "Van Lang University",
-    time: "2022 - 2026",
-    icon: GraduationCap,
-
-    summary:
-      "Xây dựng nền tảng phân tích hệ thống, dữ liệu và nghiên cứu khoa học trong lĩnh vực công nghệ.",
-
-    responsibilities: [
-      "Học tập chuyên sâu về System Analysis & MIS",
-      "Thực hiện nghiên cứu khoa học",
-      "Tham gia các dự án startup và công nghệ",
-    ],
-
-    deliverables: [
-      "Research paper (Scopus)",
-      "Startup proposal (Blockchain)",
-      "System analysis assignments",
-    ],
-
+    id: "tma",
+    type: "Internship",
+    role: "Team Leader & AI Dev",
+    organization: "TMA Solutions",
+    time: "2024",
+    icon: Briefcase,
+    summary: "Led a 5-member team developing a Smart Meeting Assistant, bridging product leadership with NLP implementation.",
     impact: [
-      "Phát triển tư duy phân tích hệ thống",
-      "Nâng cao khả năng research & critical thinking",
-      "Ứng dụng kiến thức vào dự án thực tế",
+      "Prioritized backlog of 20+ user stories",
+      "Achieved 86.19% AI sentiment accuracy",
+      "Reduced manual documentation effort",
     ],
-
-    metrics: {
-      gpa: "3.12/4.0",
-    },
-
-    tags: ["System Analysis", "Research", "Blockchain"],
+    tags: ["AI Product", "Scrum", "NLP"],
+  },
+  {
+    id: "rmit",
+    type: "Education",
+    role: "B.Eng Software Engineering",
+    organization: "RMIT University",
+    time: "2020 – 2025",
+    icon: GraduationCap,
+    summary: "Distinction Graduate. Focused on full-stack development and system thinking in an international environment.",
+    impact: [
+      "Strong technical credibility for BA roles",
+      "Distinction Honours Graduate",
+      "Collaborative technical delivery",
+    ],
+    tags: ["RMIT", "Distinction", "Full-Stack"],
   },
 ];
 
-/* ================= PAGE ================= */
-
 export default function ExperiencePage() {
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-white pb-20 font-sans selection:bg-[#9fe870] selection:text-[#163300]">
       
-      {/* ===== HEADER ===== */}
-      <section className="pt-20 pb-12 border-b border-slate-100">
-        <div className="container max-w-4xl mx-auto px-4 space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="h-1.5 w-10 bg-[#286181] rounded-full" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
-              Career Roadmap
-            </span>
-          </div>
+      {/* 1. HERO SECTION - Scaled for Laptop */}
+      <section className="pt-20 pb-12">
+        <div className="container max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6"
+          >
+            <div className="flex items-center gap-3">
+              <div className="h-1 w-10 bg-[#0e0f0c] rounded-full" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#868685]">
+                Professional Growth
+              </span>
+            </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900">
-            Kinh nghiệm <span className="text-[#286181]">&</span> Học vấn
-          </h1>
-
-          <p className="text-slate-500 text-lg max-w-2xl">
-            Tập trung vào việc chuyển đổi yêu cầu kinh doanh thành giải pháp kỹ
-            thuật thông qua phân tích hệ thống và thiết kế.
-          </p>
+            {/* Giảm từ 110px xuống 60px trên Desktop */}
+            <h1 className="text-4xl md:text-6xl font-extrabold text-[#0e0f0c] leading-[1.1] tracking-tight uppercase">
+              Experience <br />
+              <span className="text-[#9fe870]">& Education</span>
+            </h1>
+          </motion.div>
         </div>
       </section>
 
-      {/* ===== TIMELINE ===== */}
-      <section className="py-16 bg-gradient-to-b from-white to-slate-50">
-        <div className="container max-w-4xl mx-auto px-4">
-
-          <div className="relative space-y-12 before:absolute before:left-6 before:top-0 before:h-full before:w-px before:bg-slate-200">
-            
-            {TIMELINE_DATA.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <div key={item.id} className="relative pl-14">
-
-                  {/* TIMELINE DOT */}
-                  <div className="absolute left-0 top-0 w-12 h-12 rounded-2xl bg-white border border-slate-100 shadow flex items-center justify-center">
-                    <Icon className="w-5 h-5 text-[#286181]" />
-                  </div>
-
-                  {/* CARD */}
-                  <Card
-                    className="
-                      rounded-[2rem]
-                      border border-slate-200/60
-                      bg-white
-                      shadow-[0_10px_30px_rgba(0,0,0,0.04)]
-                      hover:shadow-[0_20px_50px_rgba(40,97,129,0.08)]
-                      transition-all duration-300
-                      relative
-                      overflow-hidden
-                    "
-                  >
-                    {/* HEADER */}
-                    <CardHeader className="p-6 md:p-8 pb-0 space-y-3">
-                      
-                      <div className="flex justify-between items-center flex-wrap gap-2">
-                        <Badge className="bg-slate-100 text-slate-500">
-                          {item.type === "work" ? "Professional" : "Education"}
-                        </Badge>
-
-                        <div className="flex items-center gap-2 text-xs text-[#286181] font-bold">
-                          <Calendar className="w-3.5 h-3.5" />
-                          {item.time}
+      {/* 2. EXPERIENCE LIST - Refined Cards */}
+      <section className="container max-w-6xl mx-auto px-6 space-y-6">
+        {TIMELINE_DATA.map((item, idx) => {
+          const Icon = item.icon;
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <Card className="border-none bg-[#f8f9f8] rounded-[24px] overflow-hidden transition-all duration-300 hover:shadow-md group border border-transparent hover:border-[#0e0f0c]/5">
+                <CardContent className="p-8 md:p-10">
+                  <div className="flex flex-col lg:flex-row gap-10">
+                    
+                    {/* LEFT: Info Block (30%) */}
+                    <div className="lg:w-[30%] space-y-6">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-xl bg-white flex items-center justify-center border border-[#0e0f0c]/5 shadow-sm group-hover:bg-[#9fe870] transition-colors">
+                          <Icon className="w-6 h-6 text-[#0e0f0c]" />
                         </div>
-                      </div>
-
-                      <h3 className="text-xl md:text-2xl font-bold text-slate-900">
-                        {item.role}
-                      </h3>
-
-                      <p className="text-sm text-slate-400 uppercase font-semibold">
-                        {item.organization}
-                      </p>
-
-                      {/* METRICS */}
-                      {item.metrics && (
-                        <div className="flex gap-4 text-sm text-slate-600 pt-2">
-                          {item.metrics.flows && (
-                            <span>Flows: {item.metrics.flows}</span>
-                          )}
-                          {item.metrics.screens && (
-                            <span>Screens: {item.metrics.screens}</span>
-                          )}
-                          {item.metrics.actors && (
-                            <span>Actors: {item.metrics.actors}</span>
-                          )}
-                          {item.metrics.gpa && (
-                            <span>GPA: {item.metrics.gpa}</span>
-                          )}
-                        </div>
-                      )}
-                    </CardHeader>
-
-                    {/* CONTENT */}
-                    <CardContent className="p-6 md:p-8 space-y-6">
-
-                      {/* SUMMARY */}
-                      <p className="text-sm text-slate-500 border-l-2 border-[#286181] pl-4 italic">
-                        {item.summary}
-                      </p>
-
-                      {/* GRID */}
-                      <div className="grid md:grid-cols-2 gap-6">
-
-                        {/* RESPONSIBILITIES */}
                         <div>
-                          <h4 className="text-xs uppercase text-slate-400 mb-3 font-bold">
-                            Responsibilities
-                          </h4>
-                          <ul className="space-y-2">
-                            {item.responsibilities.map((r, i) => (
-                              <li key={i} className="text-sm text-slate-600 flex gap-2">
-                                <span className="w-1.5 h-1.5 bg-[#286181] rounded-full mt-2" />
-                                {r}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* DELIVERABLES */}
-                        <div>
-                          <h4 className="text-xs uppercase text-slate-400 mb-3 font-bold">
-                            Deliverables
-                          </h4>
-                          <ul className="space-y-2">
-                            {item.deliverables.map((d, i) => (
-                              <li key={i} className="text-sm text-slate-600 flex gap-2">
-                                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full mt-2" />
-                                {d}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                      </div>
-
-                      {/* IMPACT */}
-                      <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
-                        <h4 className="text-xs uppercase text-slate-400 mb-2 font-bold">
-                          Impact
-                        </h4>
-
-                        <ul className="space-y-2">
-                          {item.impact.map((i, idx) => (
-                            <li key={idx} className="flex gap-2 text-sm text-slate-600">
-                              <CheckCircle2 className="w-4 h-4 text-[#286181] mt-0.5" />
-                              {i}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* TAGS */}
-                      <div className="flex flex-wrap gap-2 pt-2">
-                        {item.tags.map((tag) => (
-                          <Badge
-                            key={tag}
-                            className="bg-slate-50 text-slate-500 hover:bg-[#286181] hover:text-white transition"
-                          >
-                            {tag}
+                          <Badge className="bg-[#0e0f0c] text-white border-none font-bold text-[9px] uppercase tracking-wider px-2 py-0">
+                            {item.type}
                           </Badge>
+                          <p className="text-[10px] font-bold text-[#868685] uppercase mt-1 tracking-wider">
+                            {item.time}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <h3 className="text-xl md:text-2xl font-bold text-[#0e0f0c] leading-tight uppercase tracking-tight transition-colors group-hover:text-[#9fe870]">
+                          {item.role}
+                        </h3>
+                        <p className="text-[#454745] font-bold text-sm uppercase tracking-wide">
+                          {item.organization}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.tags.map(tag => (
+                          <span key={tag} className="text-[9px] font-bold uppercase tracking-wider text-[#868685] bg-white border border-[#0e0f0c]/5 px-2 py-0.5 rounded-md">
+                            {tag}
+                          </span>
                         ))}
                       </div>
+                    </div>
 
-                    </CardContent>
-                    <div className="absolute right-0 top-0 h-full w-1 bg-[#286181]" />
-                  </Card>
-                </div>
-              );
-            })}
-          </div>
+                    {/* RIGHT: Content Block (70%) */}
+                    <div className="lg:w-[70%] flex flex-col justify-between">
+                      <div className="space-y-8">
+                        <p className="text-base md:text-lg font-medium text-[#454745] leading-relaxed max-w-2xl">
+                          {item.summary}
+                        </p>
+
+                        <div className="space-y-4">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#868685]">
+                            Key Highlights
+                          </p>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
+                            {item.impact.map((imp, i) => (
+                              <div key={i} className="flex gap-3 text-sm font-semibold text-[#0e0f0c]">
+                                <CheckCircle2 className="w-4 h-4 text-[#9fe870] shrink-0 mt-0.5" />
+                                {imp}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex justify-end mt-8">
+                        <Button
+                          variant="ghost"
+                          size="xs"
+                          className="text-[#0e0f0c] hover:bg-[#9fe870] hover:text-[#163300] font-bold uppercase text-[10px] tracking-widest px-3 h-8 rounded-full shadow-none transition-all duration-300"
+                        >
+                          View Details <ArrowUpRight className="ml-1 w-3 h-3" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          );
+        })}
+      </section>
+
+      {/* 3. CALL TO ACTION - Compact Edition */}
+      <section className="container max-w-6xl mx-auto px-6 pt-24">
+        <div className="bg-[#9fe870] rounded-[32px] p-10 md:p-16 flex flex-col items-center text-center space-y-6 shadow-xl">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-[#163300] leading-tight uppercase tracking-tight">
+            Ready for the <br /> next chapter?
+          </h2>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Button className="bg-[#163300] text-[#9fe870] hover:bg-[#0e0f0c] hover:text-white rounded-full h-14 px-10 text-[10px] font-bold uppercase tracking-widest transition-all shadow-lg">
+              Download Full Resume <ArrowUpRight className="ml-2 w-4 h-4" />
+            </Button>
+          </motion.div>
         </div>
       </section>
     </div>

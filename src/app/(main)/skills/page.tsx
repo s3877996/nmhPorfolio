@@ -3,317 +3,271 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  Radar,
-  RadarChart,
-  PolarGrid,
-  PolarAngleAxis,
-  ResponsiveContainer,
-} from "recharts";
-import {
-  Sparkles,
-  Database,
-  Layout,
-  FileText,
+  ArrowUpRight,
+  Search,
+  Workflow,
+  Layers,
+  Terminal,
+  CheckCircle2,
+  Brain
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import Link from "next/link";
 
-/* ================= DATA & CONSTANTS ================= */
 
-const RADAR_DATA = [
-  { skill: "Analysis", value: 95 },
-  { skill: "Modeling", value: 90 },
-  { skill: "Documentation", value: 92 },
-  { skill: "UI/UX", value: 88 },
-  { skill: "Stakeholder", value: 92 },
+const BA_CAPABILITIES = [
+  {
+    id: "requirements",
+    icon: Search,
+    title: "Requirements Engineering",
+    bullets: [
+      "Requirements Elicitation & Analysis to align multi-department business goals.",
+      "Stakeholder Management across diverse user groups, engineering teams, and clients.",
+      "Comprehensive System Documentation, writing clear and production-ready SRS and BRD."
+    ],
+    tags: ["Elicitation", "Stakeholder Management", "SRS / BRD"]
+  },
+  {
+    id: "modeling",
+    icon: Workflow,
+    title: "Process & Product Logic",
+    bullets: [
+      "Business Process Modeling (BPMN) to map complex operational and system workflows.",
+      "Detailed Use Cases and comprehensive User Flows to streamline engineering onboarding.",
+      "Feature Prioritization using value-driven frameworks to maximize ROI and avoid scope creep."
+    ],
+    tags: ["BPMN", "Use Cases / User Flows", "Feature Prioritization"]
+  },
+  {
+    id: "agile",
+    icon: Layers,
+    title: "Product & Agile Management",
+    bullets: [
+      "Product Backlog Management, defining clean user stories and acceptance criteria.",
+      "Sprint Planning, Scrum Ceremonies management, and mapping long-term Product Roadmaps.",
+      "End-to-End SDLC Delivery tracking to ensure functional alignment and successful UAT."
+    ],
+    tags: ["Agile / Scrum", "Product Roadmap", "SDLC Delivery"]
+  }
 ];
 
-const SKILL_CATEGORIES = [
-  {
-    title: "Business Analysis",
-    subtitle: "Core Deliverables",
-    icon: FileText,
-    desc: "Chuyển đổi yêu cầu kinh doanh thành giải pháp số thông qua hệ thống tài liệu chuẩn mực (SRS, User Stories).",
-    tags: ["SRS", "BPMN 2.0", "User Stories", "UAT"],
-  },
-  {
-    title: "Analysis Tools",
-    subtitle: "Design & Modeling",
-    icon: Layout,
-    desc: "Sử dụng thành thạo các công cụ trực quan hóa để tối ưu hóa quy trình trao đổi giữa Stakeholders và Dev.",
-    tags: ["Figma", "Draw.io", "Visio", "Power BI"],
-  },
-];
 
-const TECHNICAL_STACK = [
-  { name: "SQL (Data Query)", level: 85 },
-  { name: "Postman (API Testing)", level: 80 },
-  { name: "Python (Data Analysis)", level: 70 },
-  { name: "HTML/CSS (Basic)", level: 75 },
-];
-
-const TIMELINE = [
-  {
-    year: "2022 - 2026",
-    title: "MIS Foundation",
-    desc: "Nền tảng hệ thống thông tin & tư duy phân tích.",
-  },
-  {
-    year: "Early 2025",
-    title: "Research",
-    desc: "Tiếp cận GenAI & Blockchain.",
-  },
-  {
-    year: "Mid 2025",
-    title: "IT Business Analyst",
-    desc: "Thực chiến SRS, BPMN, UI/UX.",
-  },
-  {
-    year: "2026",
-    title: "Professional Growth",
-    desc: "Nâng cao kỹ năng BA & hệ thống.",
-  },
-];
-/* ================= SHARED COMPONENTS ================= */
-
-// Icon Box chuẩn hóa cho toàn bộ trang
-const IconBox = ({ icon: Icon, className = "" }: { icon: any; className?: string }) => (
-  <div className={`w-14 h-14 rounded-2xl bg-[#286181] shadow-lg shadow-[#286181]/20 flex items-center justify-center shrink-0 ${className}`}>
-    <Icon className="w-6 h-6 text-white" />
-  </div>
-);
-
-const SkillBar = ({ name, level }: { name: string; level: number }) => (
-  <div className="space-y-2">
-    <div className="flex justify-between items-center">
-      <span className="text-[13px] font-bold text-slate-700">{name}</span>
-      <span className="text-[11px] font-mono font-bold text-[#286181]">{level}%</span>
-    </div>
-    <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
-      <motion.div
-        initial={{ width: 0 }}
-        whileInView={{ width: `${level}%` }}
-        transition={{ duration: 1, ease: "easeOut" }}
-        className="h-full rounded-full bg-[#286181]"
-      />
-    </div>
-  </div>
-);
-
-export default function SkillsPage() {
+export default function CapabilitiesPage() {
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-white pb-24 font-sans selection:bg-[#9fe870] selection:text-[#163300]">
       
       {/* 1. HERO SECTION */}
-      <section className="relative pt-16 pb-20 overflow-hidden border-b border-slate-50">
-        <div className="container max-w-6xl mx-auto px-4 flex flex-col items-center text-center">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <Badge className="mb-6 bg-[#e6f4f9] text-[#286181] hover:bg-[#e6f4f9] border-none px-4 py-1">
-              <Sparkles className="w-3.5 h-3.5 mr-2" />
-              Skills & Tools Ecosystem
-            </Badge>
+      <section className="pt-20 pb-12">
+        <div className="container max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-6"
+          >
+            <div className="flex items-center gap-3">
+              <div className="h-1 w-10 bg-[#9fe870] rounded-full" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#868685]">
+                Methodology & Skills
+              </span>
+            </div>
+
+            <h1 className="text-4xl md:text-6xl font-extrabold text-[#0e0f0c] leading-[1.1] tracking-tight uppercase">
+              Business Thinking.<br />
+              <span className="text-[#9fe870]">Technical Execution.</span>
+            </h1>
+
+            <p className="text-[#454745] max-w-2xl text-base md:text-lg font-medium leading-relaxed">
+              Leveraging a strong Software Engineering background to bridge communication gaps and translate high-level business objectives into high-performing digital solutions.
+            </p>
           </motion.div>
-
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6">
-            Năng lực <span className="text-[#286181]">& Công cụ</span>
-          </h1>
-
-          <p className="text-slate-500 max-w-2xl text-lg leading-relaxed font-medium">
-            Hệ thống hóa kỹ năng chuyên môn giúp tối ưu hóa giá trị sản phẩm trong mọi giai đoạn phát triển.
-          </p>
         </div>
       </section>
 
-      <section className="container max-w-6xl mx-auto px-4 py-20 space-y-24">
-        
-        {/* 2. RADAR CAPABILITY */}
-        <div className="space-y-10">
-          <div className="flex items-center gap-3">
-            <div className="h-1.5 w-12 bg-[#286181] rounded-full" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Capability Overview</span>
-          </div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="grid lg:grid-cols-2 bg-white border border-slate-100 rounded-[2.5rem] overflow-hidden shadow-2xl shadow-slate-200/50"
-          >
-            <div className="bg-[#286181] p-12 flex items-center justify-center min-h-[400px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <RadarChart data={RADAR_DATA} outerRadius="80%">
-                  <PolarGrid stroke="rgba(255,255,255,0.15)" />
-                  <PolarAngleAxis dataKey="skill" tick={{ fill: "rgba(255,255,255,0.6)", fontSize: 11 }} />
-                  <Radar dataKey="value" stroke="#fff" strokeWidth={2} fill="#fff" fillOpacity={0.2} />
-                </RadarChart>
-              </ResponsiveContainer>
-            </div>
-            
-            <div className="p-12 flex flex-col justify-center space-y-8">
-              <div className="space-y-3">
-                <h3 className="text-3xl font-bold text-slate-900">Phân tích đa chiều</h3>
-                <p className="text-slate-500 font-medium">Định vị năng lực cốt lõi dựa trên quy trình BA chuẩn quốc tế.</p>
-              </div>
-              
-              <div className="grid grid-cols-1 gap-3">
-                {RADAR_DATA.map((d) => (
-                  <div key={d.skill} className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-transparent hover:border-[#286181]/20 hover:bg-white transition-all">
-                    <span className="text-sm font-bold text-slate-700">{d.skill}</span>
-                    <span className="text-xs font-mono font-bold text-[#286181] bg-[#286181]/5 px-3 py-1 rounded-lg">
-                      {d.value}%
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* 3. SKILL CATEGORIES (Đồng bộ Icon với thiết kế 1) */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {SKILL_CATEGORIES.map((item) => (
+{/* 2. CAPABILITIES GRID - FOCUSED ENTIRELY ON BA SKILLS */}
+      <section className="container max-w-6xl mx-auto px-6 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {BA_CAPABILITIES.map((cap, idx) => (
             <motion.div
-              key={item.title}
-              whileHover={{ y: -8 }}
-              className="p-10 rounded-[2.5rem] bg-gradient-to-br from-white to-slate-50 border border-slate-100 shadow-xl shadow-slate-200/40 flex flex-col h-full"
+              key={cap.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.1 }}
+              className="flex"
             >
-              <IconBox icon={item.icon} className="mb-8" />
-              
-              <span className="text-[11px] font-bold text-[#286181]/60 uppercase tracking-[0.2em] mb-2">
-                {item.subtitle}
-              </span>
-              <h4 className="text-2xl font-bold text-slate-900 mb-4">{item.title}</h4>
-              <p className="text-[15px] leading-relaxed text-slate-500 font-medium mb-8 flex-1">
-                {item.desc}
-              </p>
+              <Card className="w-full border border-transparent bg-[#f8f9f8] rounded-[24px] overflow-hidden transition-all duration-300 hover:shadow-xl hover:bg-white hover:border-[#0e0f0c]/5 group flex flex-col">
+                <CardContent className="p-8 flex flex-col flex-1">
+                  <div className="w-12 h-12 rounded-xl bg-[#0e0f0c] flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110 shrink-0">
+                    <cap.icon className="w-6 h-6 text-[#9fe870]" />
+                  </div>
+                  
+                  <div className="flex-1 space-y-4">
+                    <h3 className="text-xl font-black text-[#0e0f0c] leading-tight uppercase tracking-tight">
+                      {cap.title}
+                    </h3>
+                    
+                    <ul className="space-y-3.5">
+                      {cap.bullets.map((bullet, i) => (
+                        <li key={i} className="flex gap-3 items-start">
+                          <CheckCircle2 className="mt-0.5 w-4 h-4 text-[#9fe870] shrink-0" />
+                          <p className="text-sm text-[#454745] font-medium leading-relaxed">
+                            {bullet}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
 
-              <div className="flex flex-wrap gap-2 pt-6 border-t border-slate-100">
-                {item.tags.map(tag => (
-                  <span key={tag} className="px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-[#286181]/5 text-[#286181]">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+                  <div className="mt-8 pt-6 border-t border-[#0e0f0c]/5 flex flex-wrap gap-1.5 shrink-0">
+                    {cap.tags.map(tag => (
+                      <span key={tag} className="text-[9px] font-bold uppercase tracking-wider text-[#868685] bg-white px-2 py-1 rounded-md border border-[#0e0f0c]/5">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             </motion.div>
           ))}
         </div>
+      </section>
 
-        {/* 4. TECHNICAL FOUNDATION (Đồng bộ Icon với thiết kế 1) */}
-        <div className="space-y-10">
-          <div className="flex items-center gap-3">
-            <div className="h-1.5 w-12 bg-[#286181] rounded-full" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">Development Foundation</span>
-          </div>
+      {/* 3. TECHNICAL ADVANTAGE - LAYOUT NGUYÊN BẢN CỦA BẠN ĐƯỢC GIỮ NGUYÊN */}
+      <section className="mt-16 mx-4 md:mx-6 rounded-[40px] bg-[#0e0f0c] py-20 px-8 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#9fe870]/10 blur-[130px] rounded-full pointer-events-none" />
+        
+        <div className="container max-w-6xl mx-auto relative z-10 space-y-16">
+          
+          {/* TẦNG 1: INTRO & BA DESIGN/SOFT TOOLS */}
+          <div className="grid md:grid-cols-2 gap-12 items-start">
+            {/* LEFT: THE ENGINEERING EDGE INTRO */}
+            <div className="space-y-6">
+              <Badge className="bg-[#9fe870] text-[#163300] hover:bg-[#9fe870] border-none px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+                The Engineering Edge
+              </Badge>
+              <h2 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tight leading-tight">
+                Not just a BA.<br />
+                <span className="text-[#9fe870]">A Technical Partner.</span>
+              </h2>
+              <p className="text-[#868685] text-sm md:text-base font-medium leading-relaxed max-w-xl">
+                Holding a Bachelor of Engineering in Software Engineering from RMIT, I possess a robust systems-thinking approach. This unique background allows me to challenge technical solutions, inspect source code, and directly collaborate with engineers on infrastructure without communication overhead.
+              </p>
+            </div>
 
-          <Card className="rounded-[2.5rem] border-slate-100 shadow-2xl shadow-slate-200/50">
-            <CardContent className="p-10 md:p-14">
-              <div className="flex flex-col md:flex-row md:items-center gap-6 mb-12">
-                <IconBox icon={Database} />
-                <div>
-                  <h4 className="text-2xl font-bold text-slate-900 leading-tight">Technical Stack</h4>
-                  <p className="text-slate-500 font-medium">Khả năng làm việc trực tiếp với dữ liệu và hệ thống kỹ thuật.</p>
-                </div>
-              </div>
-              
-              <div className="grid md:grid-cols-2 gap-x-16 gap-y-8">
-                {TECHNICAL_STACK.map((tech) => (
-                  <SkillBar key={tech.name} name={tech.name} level={tech.level} />
+            {/* RIGHT: WIREFRAMING TOOLS & SOFT SKILLS MAPPING */}
+            <div className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-sm">
+              <h4 className="text-[#9fe870] font-bold uppercase tracking-widest text-[10px] mb-6">Execution Tools & Leadership</h4>
+              <div className="space-y-3.5">
+                {[
+                  "Figma Wireframing & Prototyping",
+                  "Microsoft Visio / Miro / Lucidchart Architecture",
+                  "Cross-functional Collaboration & Communication",
+                  "Critical Thinking, Reading & Research",
+                  "Documentation Strategy & Knowledge Management",
+                  "Technical Project Ownership & Team Leadership"
+                ].map((skill) => (
+                  <div key={skill} className="flex justify-between items-center border-b border-white/5 pb-2 last:border-none last:pb-0">
+                    <span className="text-white font-semibold text-xs uppercase tracking-tight">{skill}</span>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#9fe870] shrink-0" />
+                  </div>
                 ))}
               </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* 5. GROWTH JOURNEY */}
-        <section className="pt-20 pb-16 border-t border-slate-100 overflow-hidden">
-          <div className="flex flex-col items-center text-center mb-14 space-y-3">
-            <div className="h-1.5 w-12 bg-[#286181] rounded-full" />
-            
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
-              Growth Journey
-            </h2>
-
-            <p className="text-slate-500 font-medium text-sm">
-              Từ nền tảng đến thực chiến Business Analysis.
-            </p>
-          </div>
-
-          <div className="relative">
-            {/* LINE */}
-            <div className="absolute top-[7px] left-4 right-[-100px] h-[2px] 
-              bg-gradient-to-r from-[#286181] via-[#286181]/40 to-transparent 
-              hidden md:block z-0"
-            />
-
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-0 relative z-10">
-              
-              {TIMELINE.map((item, idx) => (
-                <motion.div
-                  key={item.year}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="group pr-4 pb-6"
-                >
-                  {/* Node */}
-                  <div className="w-3.5 h-3.5 rounded-full bg-white border-2 border-[#286181] mb-5 
-                    transition-all duration-300 
-                    group-hover:bg-[#286181] 
-                    group-hover:scale-150"
-                  />
-
-                  {/* Content */}
-                  <div className="space-y-1">
-                    <div className="text-[10px] font-bold text-[#286181] uppercase tracking-[0.2em]">
-                      {item.year}
-                    </div>
-
-                    <div className="text-[14px] font-bold text-slate-900 group-hover:text-[#286181] transition-colors">
-                      {item.title}
-                    </div>
-
-                    <div className="text-[12px] text-slate-500 font-medium leading-snug">
-                      {item.desc}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-
-              {/* FUTURE - Highlight Vision */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="hidden md:block pr-4 pb-6 group"
-              >
-                {/* Node nổi bật hơn */}
-                <div className="w-4 h-4 rounded-full bg-[#286181] border-2 border-white shadow-[0_0_0_4px_rgba(40,97,129,0.15)] mb-5 
-                  group-hover:scale-125 transition-all duration-300 relative"
-                >
-                  {/* Glow effect */}
-                  <div className="absolute inset-0 rounded-full bg-[#286181] blur-md opacity-40 animate-pulse" />
-                </div>
-
-                {/* Content */}
-                <div className="space-y-2">
-                  <div className="text-[10px] font-bold text-[#286181] uppercase tracking-[0.2em]">
-                    Future
-                  </div>
-
-                  <div className="text-[15px] font-bold text-slate-900 group-hover:text-[#286181] transition-colors">
-                    Senior BA Path
-                  </div>
-
-                  <div className="text-[13px] text-slate-600 font-medium leading-snug max-w-[200px]">
-                    Phát triển System Thinking và Solution Design để dẫn dắt sản phẩm.
-                  </div>
-                </div>
-              </motion.div>
-
             </div>
           </div>
-        </section>
+
+          {/* TẦNG 2: 3 TECHNICAL CARDS TRÊN CÙNG MỘT HÀNG NGANG */}
+          <div className="space-y-6">
+            <div className="border-t border-white/10 pt-8">
+              <h4 className="text-[#9fe870] font-bold uppercase tracking-widest text-[10px]">Verified Technical Expertise</h4>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Card 1: Frontend */}
+              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-4 hover:border-[#9fe870]/40 transition-all duration-300 group">
+                <div className="space-y-3">
+                  <Terminal className="text-[#9fe870] w-6 h-6 transition-transform group-hover:scale-110 duration-300" />
+                  <h4 className="text-white font-bold text-sm uppercase tracking-wider">Full-Stack Execution</h4>
+                  <p className="text-white/50 text-xs leading-relaxed">
+                    Ready to materialize high-fidelity prototypes and portfolios using Next.js, Tailwind CSS, and Shadcn UI with structured data management.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1 pt-2">
+                  {["Next.js", "Tailwind", "Shadcn UI", "Git"].map(t => (
+                    <span key={t} className="text-[9px] font-bold text-white/40 bg-white/5 px-1.5 py-0.5 rounded">{t}</span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Card 2: Backend & AI */}
+              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-4 hover:border-[#9fe870]/40 transition-all duration-300 group">
+                <div className="space-y-3">
+                  <Brain className="text-[#9fe870] w-6 h-6 transition-transform group-hover:scale-110 duration-300" />
+                  <h4 className="text-white font-bold text-sm uppercase tracking-wider">AI & Backend Pipeline</h4>
+                  <p className="text-white/50 text-xs leading-relaxed">
+                    Experienced in architecting service logic and seamless integration of NLP/AI pipelines through customized Flask RESTful APIs.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1 pt-2">
+                  {["Python", "Flask", "AI/NLP", "Docker"].map(t => (
+                    <span key={t} className="text-[9px] font-bold text-white/40 bg-white/5 px-1.5 py-0.5 rounded">{t}</span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Card 3: Cloud & Infra */}
+              <div className="p-6 rounded-2xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-4 hover:border-[#9fe870]/40 transition-all duration-300 group">
+                <div className="space-y-3">
+                  <div className="w-6 h-6 rounded-full border border-[#9fe870] flex items-center justify-center transition-transform group-hover:scale-110 duration-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#9fe870]" />
+                  </div>
+                  <h4 className="text-white font-bold text-sm uppercase tracking-wider">Cloud, Infra & IoT</h4>
+                  <p className="text-white/50 text-xs leading-relaxed">
+                    Proficient in hosting environments like AWS (EC2, S3), relational databases (MySQL, PostgreSQL), Firebase, and OpenWRT firmware customization.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1 pt-2">
+                  {["AWS", "Firebase", "SQL", "OpenWRT"].map(t => (
+                    <span key={t} className="text-[9px] font-bold text-white/40 bg-white/5 px-1.5 py-0.5 rounded">{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* TẦNG 3: GLOBAL COMMUNICATION EDGE (BẢNG NGÔN NGỮ CHẠY CUỐI BẢN) */}
+          <div className="pt-8 border-t border-white/10">
+            <h4 className="text-[#9fe870] font-bold uppercase tracking-widest text-[10px] mb-4">Global Communication Edge</h4>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div>
+                  <p className="text-white font-black text-sm">English</p>
+                  <p className="text-[#868685] text-[9px] font-bold uppercase mt-0.5 tracking-wider">Professional Edge</p>
+                </div>
+                <span className="text-[10px] font-bold text-[#9fe870] bg-[#9fe870]/10 px-2 py-0.5 rounded">RMIT Degree</span>
+              </div>
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div>
+                  <p className="text-white font-black text-sm">Japanese</p>
+                  <p className="text-[#868685] text-[9px] font-bold uppercase mt-0.5 tracking-wider">Basic Conversational</p>
+                </div>
+                <span className="text-[10px] font-bold text-white/60 bg-white/10 px-2 py-0.5 rounded">N5 Level</span>
+              </div>
+              <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                <div>
+                  <p className="text-white font-black text-sm">Chinese</p>
+                  <p className="text-[#868685] text-[9px] font-bold uppercase mt-0.5 tracking-wider">Language Acquisition</p>
+                </div>
+                <span className="text-[10px] font-bold text-white/40 bg-white/5 px-2 py-0.5 rounded">Learning</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </section>
+
+
     </div>
   );
 }

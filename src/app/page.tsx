@@ -5,12 +5,12 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { PROJECTS } from "@/features/projects/constants";
 import { ProjectCard } from "@/features/projects/components/project-card";
-import { Rocket, ArrowRight, FileDown, Sparkles, ChevronRight, FileSearch, Brain, GitBranch, Layout, CheckCircle, Users, ShieldCheck } from "lucide-react";
+import { FileDown, Sparkles, ChevronRight, FileSearch, Brain, GitBranch, Layout, CheckCircle, LineChart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { ArrowRight } from "griddy-icons";
 
-
-// Animation Variants mẫu
+// Animations
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
@@ -19,55 +19,47 @@ const fadeInUp = {
 
 const staggerContainer = {
   animate: {
-    transition: {
-      staggerChildren: 0.1
-    }
+    transition: { staggerChildren: 0.1 }
   }
 };
 
 const steps = [
   {
-    title: "Requirement Gathering",
-    desc: "Thu thập yêu cầu từ stakeholders và xác định business goals.",
+    title: "Business Need & Discovery",
+    desc: "Identify core business problems, align strategic goals, and define the initiative's initial scope.",
     icon: FileSearch,
   },
   {
-    title: "Analysis",
-    desc: "Phân tích vấn đề, xác định scope và các edge cases.",
+    title: "Stakeholder & Planning",
+    desc: "Analyze stakeholders, establish collaboration approaches, and plan the business analysis governance.",
+    icon: GitBranch, // Hoặc Users nếu bạn có icon phù hợp hơn
+  },
+  {
+    title: "Elicitation & Analysis",
+    desc: "Conduct workshops to elicit requirements, then model, validate, and prioritize stakeholder needs.",
     icon: Brain,
   },
   {
-    title: "Process Modeling",
-    desc: "Xây dựng BPMN, Use Case để mô hình hóa luồng nghiệp vụ.",
-    icon: GitBranch,
-  },
-  {
-    title: "Solution Design",
-    desc: "Thiết kế UI/UX và viết tài liệu SRS rõ ràng cho dev.",
+    title: "Solution Design & Definition",
+    desc: "Define solution options, map out BPMN processes, and structure clear user stories or SRS.",
     icon: Layout,
   },
   {
-    title: "Validation & Delivery",
-    desc: "Review với stakeholders và hỗ trợ team triển khai.",
+    title: "Solution Validation",
+    desc: "Ensure the designed solution meets business requirements and support UAT planning.",
     icon: CheckCircle,
+  },
+  {
+    title: "Evaluation & Improvement",
+    desc: "Assess the solution's performance post-delivery and identify opportunities for continuous value.",
+    icon: LineChart, // Bạn có thể đổi sang TrendingUp hoặc Zap tùy bộ icon
   },
 ];
 
-function Counter({ 
-  value, 
-  suffix = "", 
-  isSpecial = false 
-}: { 
-  value: number; 
-  suffix?: string; 
-  isSpecial?: boolean 
-}) {
+function Counter({ value, suffix = "", isSpecial = false }: { value: number; suffix?: string; isSpecial?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, {
-    damping: 30,
-    stiffness: 100,
-  });
+  const springValue = useSpring(motionValue, { damping: 30, stiffness: 100 });
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   useEffect(() => {
@@ -85,14 +77,25 @@ function Counter({
 
   return (
     <div className="flex flex-col items-center justify-center">
-      <span ref={ref} className="text-3xl md:text-5xl font-bold text-[#286181] tabular-nums">
-        0
-      </span>
-      {suffix && (
-        <motion.span 
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          className={`text-[#286181] font-bold leading-none ${isSpecial ? "text-xl md:text-2xl mt-1" : "text-3xl md:text-5xl"}`}
+      <div className="flex items-baseline gap-1">
+        <span ref={ref} className="text-4xl md:text-6xl font-black text-[#0e0f0c] tabular-nums tracking-tight">
+          0
+        </span>
+        {suffix && !isSpecial && (
+          <motion.span
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            className="text-4xl md:text-6xl font-black text-[#9fe870]"
+          >
+            {suffix}
+          </motion.span>
+        )}
+      </div>
+      {suffix && isSpecial && (
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          className="text-xl md:text-2xl font-black text-[#9fe870] mt-1"
         >
           {suffix}
         </motion.span>
@@ -102,76 +105,67 @@ function Counter({
 }
 
 export default function HomePage() {
-  // Đã xóa bỏ các thẻ [cite] gây lỗi ở đây
-  const totalBpmn = PROJECTS.reduce((acc, p) => acc + (p.metrics?.bpmn || 0), 0); 
-  const totalScreens = PROJECTS.reduce((acc, p) => acc + (p.metrics?.screens || 0), 0); 
-
   const stats = [
-    { value: PROJECTS.length, suffix: "+", label: "Dự án hoàn thành" },
-    { value: totalBpmn, suffix: "+", label: "Quy trình BPMN" },
-    { value: totalScreens, suffix: "+", label: "Màn hình UI/UX" },
-    { value: 1, suffix: "Scopus", label: "Công bố quốc tế", isSpecial: true },
+    { value: 2, suffix: "+", label: "Years in BA & Product Delivery" },
+    { value: 3, suffix: "", label: "Production System Delivered" },
+    { value: 12, suffix: "+", label: "Months Backlog Ownership" },
+    { value: 62, suffix: "+", label: "Screens & Wireframes Designed" },
   ];
 
   return (
-    <div className="flex flex-col gap-0 pb-20 bg-white">
-      
+    <div className="flex flex-col gap-0 pb-20 bg-white font-sans selection:bg-[#9fe870] selection:text-[#163300]">
+
       {/* 1. HERO SECTION */}
-      <section className="relative pt-20 md:pt-24 overflow-hidden">
-        <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.3, 0.2] }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-0 -left-20 w-96 h-96 bg-[#e6f4f9] rounded-full blur-[100px] -z-10" 
-        />
-        
-        <div className="container max-w-6xl mx-auto px-4 flex flex-col items-center text-center">
+      <section className="relative pt-10 md:pt-10 pb-12 overflow-hidden">
+        <div className="container max-w-6xl mx-auto px-6 flex flex-col items-center text-center">
           <motion.div initial="initial" animate="animate" variants={fadeInUp}>
-            <Badge className="mb-6 bg-[#e6f4f9] text-[#286181] hover:bg-[#e6f4f9] border-none px-4 py-1">
+            <Badge className="mb-8 bg-[#9fe870]/20 text-[#163300] hover:bg-[#9fe870]/30 border-none px-4 py-1.5 rounded-full font-bold text-xs tracking-wide">
               <Sparkles className="w-3.5 h-3.5 mr-2" />
-              Junior Business Analyst
+              Business Analyst • Product Thinking • Technical Depth
             </Badge>
           </motion.div>
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-4xl md:text-7xl font-bold tracking-tight text-slate-900 mb-8 max-w-5xl leading-[1.2] mx-auto"
+            className="text-3xl md:text-[60px] font-black tracking-tighter text-[#0e0f0c] mb-8 max-w-5xl leading-[1.05] mx-auto uppercase"
           >
-            Chuyển đổi nghiệp vụ <span className="whitespace-nowrap">thành</span> <br className="hidden md:block" />
-            <motion.span 
-              initial={{ color: "#0f172a" }}
-              animate={{ color: "#286181" }}
+            Bridging Business <br className="hidden md:block" />
+            <motion.span
+              initial={{ color: "#0e0f0c" }}
+              animate={{ color: "#9fe870" }}
               transition={{ delay: 1, duration: 1 }}
+              className="text-[#9fe870] drop-shadow-sm"
             >
-              Giá trị kỹ thuật số
+              & Technical Execution
             </motion.span>
           </motion.h1>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-lg md:text-xl text-slate-500 max-w-2xl mb-10 leading-relaxed"
+            className="text-lg md:text-xl text-[#454745] max-w-2xl mb-12 leading-relaxed font-medium"
           >
-            Tôi là <span className="text-slate-900 font-medium">Nguyễn Thị Thu Huyền</span>.
-            Kết nối khoảng cách giữa nhu cầu kinh doanh và giải pháp công nghệ thông qua tư duy phân tích sắc bén.
+            I am <span className="text-[#0e0f0c] font-black">Minh Hien Nguyen</span>, a Business Analyst delivering digital products across government transformation, AI systems, and IoT platforms with a strong foundation in software engineering.
           </motion.p>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-4 items-center justify-center"
           >
-            <Button asChild size="lg" className="bg-[#286181] hover:bg-[#1a4158] rounded-xl px-10 h-14 transition-all active:scale-95 shadow-xl shadow-blue-900/20">
+            <Button asChild size="lg" className="bg-[#9fe870] hover:bg-[#9fe870]/90 text-[#163300] rounded-full px-10 h-14 font-black text-sm transition-transform hover:scale-105 active:scale-95 shadow-none">
               <Link href="/projects">
-                Xem Portfolio <ArrowRight className="ml-2 w-4 h-4" />
+                View Portfolio <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
             </Button>
-            <Button variant="ghost" size="lg" className="rounded-xl h-14 px-8 text-slate-600 hover:bg-[#e6f4f9]" asChild>
-              <a href="/RESUME_JUNIOR_BA_NGUYEN_THI_THU_HUYEN.pdf" download>
-                <FileDown className="mr-2 w-4 h-4" /> Tải CV cá nhân
+
+            <Button variant="ghost" size="lg" className="rounded-full h-14 px-8 text-[#0e0f0c] font-bold text-sm hover:bg-[#0e0f0c]/5" asChild>
+              <a href="/CV_MinhHienNguyen.pdf" download>
+                <FileDown className="mr-2 w-4 h-4" /> Download Resume
               </a>
             </Button>
           </motion.div>
@@ -179,69 +173,56 @@ export default function HomePage() {
       </section>
 
       {/* 2. STATS SECTION */}
-      <section className="container max-w-6xl mx-auto px-4 pt-8">
+      <section className="container max-w-6xl mx-auto px-6 pt-8">
         <motion.div
           initial="initial"
           whileInView="animate"
           viewport={{ once: true }}
           variants={staggerContainer}
-          className="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-[2.5rem] overflow-hidden shadow-2xl shadow-slate-200/50"
+          className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#0e0f0c]/5 border border-[#0e0f0c]/10 rounded-[32px] overflow-hidden"
         >
           {stats.map((item, idx) => (
             <motion.div
               key={idx}
               variants={fadeInUp}
-              className="bg-white p-8 md:p-12 flex flex-col items-center justify-center group hover:bg-slate-50 transition-colors relative overflow-hidden"
+              className="bg-white p-8 md:p-12 flex flex-col items-center justify-center group hover:bg-[#9fe870]/5 transition-colors relative"
             >
               <div className="mb-2 relative z-10">
-                {item.isSpecial ? (
-                  <Counter value={item.value} suffix={item.suffix} isSpecial={true} />
-                ) : (
-                  <div className="flex items-baseline justify-center gap-1">
-                    <Counter value={item.value} />
-                    <span className="text-3xl md:text-5xl font-bold text-[#286181]">{item.suffix}</span>
-                  </div>
-                )}
+                <Counter value={item.value} suffix={item.suffix} />
               </div>
-              <span className="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-[0.2em] text-center relative z-10">
+              <span className="text-[10px] md:text-xs font-black text-[#454745] uppercase tracking-[0.2em] text-center mt-2">
                 {item.label}
               </span>
-              <motion.div
-                className="absolute inset-0 bg-[#e6f4f9] opacity-0 group-hover:opacity-100 transition-opacity -z-0"
-                initial={false}
-              />
             </motion.div>
           ))}
         </motion.div>
       </section>
 
       {/* 3. FEATURED PROJECTS */}
-      <section className="container max-w-6xl mx-auto px-4 pt-8">
+      <section className="container max-w-6xl mx-auto px-6 pt-24">
         <div className="flex items-end justify-between mb-12">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
-            className="space-y-3"
+            className="space-y-4"
           >
-            <div className="h-1.5 w-12 bg-[#286181] rounded-full" />
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">Dự án tiêu biểu</h2>
-            <p className="text-slate-500 max-w-md">Tổng hợp giải pháp từ phân tích yêu cầu đến thiết kế Mockup chi tiết.</p>
+            <h2 className="text-4xl md:text-5xl font-black text-[#0e0f0c] tracking-tight uppercase">Featured Work</h2>
+            <p className="text-[#454745] max-w-4xl-md font-medium text-lg">From Government Digital Transformation to AI-powered products.</p>
           </motion.div>
-          <Link href="/projects" className="group hidden md:flex items-center gap-1 text-sm font-bold text-[#286181]">
-            TẤT CẢ DỰ ÁN
+          <Link href="/projects" className="group hidden md:flex items-center gap-1 text-sm font-black text-[#0e0f0c] hover:text-[#9fe870] transition-colors uppercase tracking-wide">
+            All Projects
             <motion.div animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-5 h-5" />
             </motion.div>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {PROJECTS.slice(0, 3).map((project, i) => (
             <motion.div
               key={project.slug}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              whileHover={{ y: -10 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
             >
@@ -251,207 +232,137 @@ export default function HomePage() {
         </div>
       </section>
 
-    {/* 4. BA PROCESS - OPTIMIZED VERSION */}
-    <section className="py-8 container max-w-6xl mx-auto px-4">
-      <div className="text-center space-y-4 mb-16">
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: 48 }}
-          className="h-1.5 bg-[#286181] mx-auto rounded-full" 
-        />
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-          BA Lifecycle
-        </h2>
-      </div>
-
-      <div className="relative">
-        {/* 1. ĐƯỜNG NỐI: Đậm hơn và có màu sắc gradient để bớt đơn điệu */}
-        <div className="hidden md:block absolute top-[45px] left-[5%] right-[5%] h-[3px] bg-gradient-to-r from-blue-100 via-[#286181]/40 to-blue-100 z-0" />
-
-        {/* 2. CẤU TRÚC CARD: Sử dụng flex và min-h để đảm bảo bằng nhau */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 relative z-10">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="flex flex-col h-full group" // h-full để kéo dài toàn bộ cột
-              >
-                {/* ICON & NUMBER */}
-                <div className="relative mb-8 flex justify-center shrink-0">
-                  <div className="w-[86px] h-[86px] rounded-[2rem] bg-white border-2 border-slate-100 shadow-xl flex items-center justify-center group-hover:border-[#286181] group-hover:shadow-[#286181]/20 transition-all duration-500">
-                    <Icon className="w-8 h-8 text-[#286181]" />
-                  </div>
-                  <div className="absolute -bottom-2 bg-slate-900 text-white text-[10px] font-bold px-3 py-1 rounded-full border-2 border-white shadow-sm">
-                    0{index + 1}
-                  </div>
-                </div>
-
-                {/* 3. NỘI DUNG: Sử dụng bg-gradient và flex-1 để tự động căn đều chiều cao */}
-                <div className="flex-1 flex flex-col p-6 rounded-[2rem] bg-gradient-to-b from-white to-slate-50 border border-slate-100 group-hover:border-[#286181]/30 group-hover:to-blue-50/30 transition-all duration-500">
-                  <h3 className="font-bold text-slate-900 text-[15px] md:text-base mb-3 leading-tight min-h-[40px] flex items-center justify-center text-center group-hover:text-[#286181]">
-                    {step.title}
-                  </h3>
-                  
-                  {/* Divider nhỏ màu sắc */}
-                  <div className="w-6 h-1 bg-[#286181]/20 rounded-full mx-auto mb-4 group-hover:w-12 group-hover:bg-[#286181] transition-all" />
-                  
-                  <p className="text-[13px] text-slate-500 leading-relaxed text-center font-medium">
-                    {step.desc}
-                  </p>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    {/* 5. IMPACT & RESULTS */}
-    <section className="relative py-16 overflow-hidden">
-
-      {/* Background */}
-      <div className="absolute inset-0 bg-[#f8fafc] -z-10" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#286181]/10 blur-[120px] -z-10" />
-
-      <div className="container max-w-6xl mx-auto px-4 space-y-16">
-
-        {/* HEADER */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="h-1.5 w-12 bg-[#286181] mx-auto rounded-full" />
-
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-            Impact & Results
+      {/* 4. BA PROCESS - SOLID GRADIENT LINE */}
+      <section className="py-24 container max-w-7xl mx-auto px-6"> {/* Tăng max-w lên 7xl để 6 cột nhìn thoáng hơn */}
+        <div className="text-center space-y-4 mb-20">
+          <h2 className="text-4xl md:text-5xl font-black text-[#0e0f0c] uppercase tracking-tight">
+            Delivery Lifecycle
           </h2>
-
-          <p className="text-slate-500 leading-relaxed font-medium">
-            Những giá trị thực tế tôi mang lại thông qua việc phân tích,
-            thiết kế và đồng hành cùng đội phát triển.
-          </p>
         </div>
 
-        {/* VALUE CARDS */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              title: "Clear Requirements",
-              desc: "Giảm ambiguity trong yêu cầu, giúp dev hiểu đúng ngay từ đầu và hạn chế rework.",
-              icon: FileSearch,
-            },
-            {
-              title: "Structured Processes",
-              desc: "Chuẩn hóa quy trình nghiệp vụ bằng BPMN giúp team align nhanh và dễ mở rộng hệ thống.",
-              icon: GitBranch,
-            },
-            {
-              title: "Better UX Decisions",
-              desc: "Thiết kế UI/UX dựa trên logic nghiệp vụ giúp sản phẩm dễ dùng và đúng nhu cầu thực tế.",
-              icon: Layout,
-            },
-            {
-              title: "Stakeholder Alignment",
-              desc: "Kết nối business và technical team, đảm bảo tất cả các bên hiểu cùng một mục tiêu.",
-              icon: Users,
-            },
-            {
-              title: "Faster Delivery",
-              desc: "Giảm thời gian trao đổi và sửa đổi nhờ tài liệu rõ ràng và flow được chuẩn hóa.",
-              icon: Rocket,
-            },
-            {
-              title: "Risk Reduction",
-              desc: "Phát hiện sớm vấn đề trong requirement giúp giảm thiểu rủi ro trong quá trình phát triển.",
-              icon: ShieldCheck,
-            },
-          ].map((item, idx) => {
-            const Icon = item.icon;
+        <div className="relative">
+          {/* ĐƯỜNG NỐI: Đã căn chỉnh lại tỷ lệ left/right cho hệ 6 cột */}
+          <div className="hidden md:block absolute top-[42px] left-[8%] right-[8%] h-1 bg-gradient-to-r from-transparent via-[#0e0f0c]/20 to-transparent z-0 rounded-full" />
 
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
-                viewport={{ once: true }}
-                className="group relative p-8 rounded-[2rem]
-                          bg-white border border-slate-100
-                          shadow-lg shadow-slate-200/50
-                          hover:shadow-[0_20px_50px_rgba(40,97,129,0.15)]
-                          hover:-translate-y-2
-                          hover:border-[#286181]/30
-                          transition-all duration-500 flex flex-col"
-              >
-                {/* Accent top line */}
-                {/* Accent top line (respect border radius) */}
-<div className="absolute inset-0 rounded-[2rem] pointer-events-none">
-  <div className="absolute top-0 left-0 w-full h-20 
-                  bg-gradient-to-b from-[#286181]/10 to-transparent 
-                  opacity-0 group-hover:opacity-100 
-                  transition-opacity duration-500 rounded-t-[2rem]" />
-</div>
+          {/* GRID SYSTEM: Chuyển sang 6 cột cho desktop */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-6 gap-6 relative z-10">
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="flex flex-col h-full group"
+                >
+                  {/* Icon Circle */}
+                  <div className="relative mb-6 flex justify-center shrink-0">
+                    <div className="w-[84px] h-[84px] rounded-full bg-white border-4 border-white shadow-[0_8px_30px_rgb(0,0,0,0.08)] flex items-center justify-center group-hover:scale-110 group-hover:bg-[#9fe870] transition-all duration-300">
+                      <Icon className="w-8 h-8 text-[#0e0f0c]" />
+                    </div>
+                    <div className="absolute -bottom-2 bg-[#0e0f0c] text-[#9fe870] text-[11px] font-black px-3 py-1 rounded-full border-2 border-white">
+                      0{index + 1}
+                    </div>
+                  </div>
 
-                {/* Icon */}
-                <div className="w-14 h-14 rounded-2xl bg-[#286181]/10 flex items-center justify-center mb-6
-                                group-hover:bg-[#286181] transition-all duration-300 shadow-sm">
-                  <Icon className="w-6 h-6 text-[#286181] group-hover:text-white transition-colors" />
-                </div>
-
-                {/* Title */}
-                <h3 className="font-bold text-slate-900 text-lg mb-3 group-hover:text-[#286181] transition-colors">
-                  {item.title}
-                </h3>
-
-                {/* Divider */}
-                <div className="w-8 h-1 bg-[#286181]/20 rounded-full mb-4 group-hover:w-12 group-hover:bg-[#286181] transition-all" />
-
-                {/* Description */}
-                <p className="text-sm text-slate-500 leading-relaxed font-medium flex-1">
-                  {item.desc}
-                </p>
-              </motion.div>
-            );
-          })}
+                  {/* Content Card */}
+                  <div className="flex-1 flex flex-col p-5 rounded-[24px] bg-[#0e0f0c]/[0.02] border border-[#0e0f0c]/5 hover:bg-white hover:shadow-xl hover:border-transparent transition-all duration-300">
+                    <h3 className="font-black text-[#0e0f0c] text-sm lg:text-base mb-3 leading-tight text-center line-clamp-2 min-h-[2.5rem]">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs lg:text-sm text-[#454745] leading-relaxed text-center font-medium">
+                      {step.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
+      </section>
 
-        {/* FOOTNOTE */}
-        <p className="text-center text-sm text-slate-400 max-w-2xl mx-auto pt-6">
-          Không chỉ dừng lại ở tài liệu, tôi tập trung vào việc đảm bảo mọi phân tích đều
-          tạo ra giá trị thực tế cho sản phẩm và người dùng cuối.
-        </p>
+{/* 5. CORE COMPETENCIES */}
+      <section className="relative py-24 bg-[#0e0f0c] rounded-[40px] mx-4 md:mx-6 mb-24 overflow-hidden">
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#9fe870]/10 blur-[150px] rounded-full pointer-events-none" />
 
-      </div>
-    </section>
+        <div className="container max-w-6xl mx-auto px-6 space-y-16 relative z-10">
+          <div className="text-center space-y-4 max-w-3xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tight">
+              Value Delivered
+            </h2>
+            <p className="text-[#868685] leading-relaxed font-medium text-lg">
+              Bridging the gap between international clients and engineering teams by combining structured Business Analysis with a solid Software Engineering background.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "Requirements & Modeling",
+                desc: "Led elicitation across 5+ stakeholder groups in GovTech. Expert in reducing development clarification cycles by modeling end-to-end BPMN processes, 6-actor Use Cases, and 45+ wireframes.",
+                icon: FileSearch,
+              },
+              {
+                title: "Technical & AI Product Edge",
+                desc: "Leveraged Software Engineering depth to design and implement NLP pipelines (Hugging Face) and Sentiment Analysis (86.19% accuracy), effectively translating complex AI logic into business value.",
+                icon: Brain,
+              },
+              {
+                title: "Agile Leadership & Backlog",
+                desc: "Acted as Product Leader for cross-functional teams. Owned the full SDLC, managed 20+ user stories with strict acceptance criteria, and maintained roadmap milestones on schedule.",
+                icon: GitBranch,
+              },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.1 }}
+                  viewport={{ once: true }}
+                  className="group relative p-8 rounded-[24px] bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 flex flex-col h-full"
+                >
+                  <div className="w-14 h-14 rounded-full bg-[#9fe870] flex items-center justify-center mb-6 shrink-0 transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="w-6 h-6 text-[#163300]" />
+                  </div>
+                  <h3 className="font-black text-white text-xl mb-3">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#868685] leading-relaxed font-medium flex-1">
+                    {item.desc}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* 6. CTA SECTION */}
-      <motion.section 
-        initial={{ opacity: 0, y: 50 }}
+      <motion.section
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="container max-w-6xl mx-auto px-4 mb-20"
+        className="relative mx-4 md:mx-6 mb-24 overflow-hidden"
       >
-        <div className="relative rounded-[2.5rem] bg-[#286181] p-8 md:p-20 overflow-hidden">
-          <motion.div 
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute -top-20 -right-20 w-64 h-64 border border-white/10 rounded-full" 
-          />
+        <div className="rounded-[40px] bg-[#9fe870] p-12 md:p-24 text-center flex flex-col items-center justify-center">
+          <h2 className="text-4xl md:text-6xl font-black text-[#163300] mb-6 leading-[1.1] uppercase tracking-tighter max-w-4xl">
+            Let&apos;s Bridge the Gap <br /> From Vision to Delivery
+          </h2>
+          
+          <p className="text-[#163300]/80 text-base md:text-xl mb-10 max-w-3xl font-semibold leading-relaxed">
+            Looking for a Technical BA to streamline your product development? 
+            <br />
+            Let&apos;s connect to translate your complex business needs into high-impact digital solutions.
+          </p>
 
-          <div className="relative z-10 max-w-3xl">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-              Sẵn sàng đồng hành cùng <br /> dự án tiếp theo của bạn.
-            </h2>
-            <p className="text-white/70 text-lg mb-10 max-w-xl">
-              Tôi luôn tìm kiếm cơ hội để áp dụng kỹ năng phân tích BA vào các sản phẩm thực tế. Hãy cùng tạo nên sự khác biệt.
-            </p>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button asChild size="lg" className="bg-white hover:bg-white text-[#1a4158] font-bold rounded-xl px-10 h-14 shadow-2xl">
-                <Link href="/contact">Bắt đầu thảo luận</Link>
-              </Button>
-            </motion.div>
-          </div>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Button asChild size="lg" className="bg-[#0e0f0c] hover:bg-[#2a2b2a] text-white font-black rounded-full px-12 h-16 text-lg shadow-xl transition-colors duration-300">
+              <Link href="/contact">Let&apos;s Talk</Link>
+            </Button>
+          </motion.div>
         </div>
       </motion.section>
     </div>

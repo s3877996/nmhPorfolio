@@ -1,154 +1,136 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import {
-  Trophy,
-  BookOpenCheck,
-  GraduationCap,
-  ExternalLink,
+  ShieldAlert,
+  Calculator,
+  ArrowUpRight,
+  Sparkles
 } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
 const ACHIEVEMENTS = [
   {
-    type: "Research",
-    title:
-      "GenAI in Higher Education: Student Adoption & Future Research Agenda",
-    org: "Scopus Indexed Publication",
-    impact: "Published international paper (Scopus) • Academic research contribution",
-    description:
-      "Phân tích hành vi tiếp cận GenAI của sinh viên và đề xuất hướng nghiên cứu tương lai, tập trung vào adoption factors và educational impact.",
-    icon: BookOpenCheck,
-    year: "2025",
+    type: "Competition",
+    title: "ASCIS 2023 Semi-finalist",
+    org: "ASEAN Student Contest on Information Security",
+    impact: "Top Regional Talent • Cybersecurity Excellence",
+    description: "Reached the Semi-final round in one of the most prestigious cybersecurity contests for students in the ASEAN region.",
+    icon: ShieldAlert,
+    year: "2023",
+    color: "#0e0f0c"
   },
   {
-    type: "Competition",
-    title: "Top 21 Startup Projects - Trustify CRS",
-    org: "Ra Khoi 2025 • Switch On Sustainability",
-    impact: "Top 21 / National Startup Competition • Blockchain solution",
-    description:
-      "Xây dựng giải pháp minh bạch hóa hoạt động từ thiện bằng Blockchain. Phụ trách phân tích nghiệp vụ, mô hình vận hành và tính khả thi hệ thống.",
-    icon: Trophy,
-    year: "2025",
+    type: "Academic",
+    title: "Casio Calculator Math Competition",
+    org: "District & HCMC Representative",
+    impact: "Analytical Foundation • School Representative",
+    description: "Selected to represent the school at both District and Ho Chi Minh City levels, demonstrating strong logical and mathematical foundations.",
+    icon: Calculator,
+    year: "Secondary",
+    color: "#0e0f0c"
   },
 ];
 
 export default function AchievementsPage() {
   return (
-    <div className="min-h-screen bg-white pb-24">
-      {/* HEADER */}
-      <section className="pt-20 pb-16 border-b border-slate-100">
-        <div className="container max-w-5xl mx-auto px-4">
-          <div className="space-y-4">
+    <div className="min-h-screen bg-white pb-24 font-sans selection:bg-[#9fe870] selection:text-[#163300]">
+
+      {/* HEADER SECTION - Đã chỉnh size đồng bộ (4xl/6xl) */}
+      <section className="pt-24 pb-12 relative overflow-hidden">
+        <div className="container max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="space-y-6"
+          >
             <div className="flex items-center gap-3">
-              <div className="h-1.5 w-10 bg-[#286181] rounded-full" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
-                Achievements
+              <div className="h-1 w-12 bg-[#9fe870] rounded-full" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.4em] text-[#868685]">
+                Success Portfolio
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900">
-              Giải thưởng <span className="text-[#286181]">& Nghiên cứu</span>
+            <h1 className="text-4xl md:text-6xl font-extrabold text-[#0e0f0c] leading-[1.1] tracking-tight uppercase">
+              Awards <br />
+              <span className="text-[#9fe870]">& Research</span>
             </h1>
 
-            <p className="text-slate-500 max-w-5xl">
-              Thể hiện năng lực phân tích, nghiên cứu và khả năng áp dụng vào bài toán thực tế.
+            <p className="text-[#454745] max-w-2xl font-medium text-base md:text-lg leading-relaxed">
+              Demonstrating analytical depth, cybersecurity expertise, and the ability to bridge academic research with real-world technical solutions.
             </p>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* CONTENT */}
-      <section className="container max-w-5xl mx-auto px-4 py-16 space-y-8">
-        {ACHIEVEMENTS.map((item) => {
-          const Icon = item.icon;
-
-          return (
-            <Card
-              key={item.title}
-              className="border border-slate-200 rounded-2xl hover:border-[#286181]/30 hover:shadow-lg transition-all"
-            >
-              <CardContent className="p-8 flex flex-col md:flex-row gap-8">
-                {/* LEFT META */}
-                <div className="md:w-40 flex md:flex-col justify-between">
-                  <div className="space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-[#286181]/10 flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[#286181]" />
+      {/* ACHIEVEMENTS GRID - Giữ nguyên hiệu ứng HOVER BLACK */}
+      <section className="container max-w-6xl mx-auto px-6 py-8">
+        <div className="grid grid-cols-1 gap-8">
+          {ACHIEVEMENTS.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                viewport={{ once: true }}
+              >
+                {/* Giữ nguyên logic hover đổi nền đen và transition 500ms của bạn */}
+                <Card className="border-none bg-[#f8f9f8] rounded-[32px] overflow-hidden group hover:bg-[#0e0f0c] transition-all duration-500">
+                  <CardContent className="p-8 md:p-12 flex flex-col md:flex-row gap-10 items-start md:items-center">
+                    
+                    {/* LEFT: META */}
+                    <div className="flex md:flex-col justify-between items-start md:w-48 shrink-0 space-y-4">
+                      <div className="w-16 h-16 rounded-[24px] bg-white flex items-center justify-center shadow-sm group-hover:bg-[#9fe870] transition-colors duration-500">
+                        <Icon className="w-8 h-8 text-[#0e0f0c]" />
+                      </div>
+                      <div className="space-y-1">
+                        <Badge className="bg-[#0e0f0c]/5 text-[#454745] border-none text-[10px] font-bold uppercase tracking-widest group-hover:bg-white/10 group-hover:text-[#9fe870]">
+                          {item.type}
+                        </Badge>
+                        <p className="text-[10px] text-[#868685] font-bold group-hover:text-white/40 block pt-1 uppercase">
+                          YEAR: {item.year}
+                        </p>
+                      </div>
                     </div>
 
-                    <Badge className="bg-slate-100 text-slate-500 border-none text-[10px] font-bold uppercase">
-                      {item.type}
-                    </Badge>
-                  </div>
+                    {/* RIGHT: CONTENT */}
+                    <div className="flex-1 space-y-6">
+                      <div className="space-y-2">
+                        {/* Chỉnh size chữ tiêu đề Card xuống 2xl/3xl để cân đối hơn */}
+                        <h3 className="text-2xl md:text-3xl font-extrabold text-[#0e0f0c] leading-tight group-hover:text-white transition-colors uppercase tracking-tight">
+                          {item.title}
+                        </h3>
+                        <p className="text-[#9fe870] font-bold text-[11px] uppercase tracking-widest">
+                          {item.org}
+                        </p>
+                      </div>
 
-                  <span className="text-xs text-slate-400 font-medium">
-                    {item.year}
-                  </span>
-                </div>
+                      <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0e0f0c] text-[#9fe870] text-[10px] font-bold uppercase group-hover:bg-[#9fe870] group-hover:text-[#163300] transition-all border border-transparent group-hover:border-[#9fe870]/20">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        {item.impact}
+                      </div>
 
-                {/* RIGHT CONTENT */}
-                <div className="flex-1 space-y-4">
-                  {/* Title */}
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-bold text-slate-900 leading-tight">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-sm text-[#286181] font-semibold mt-1">
-                      {item.org}
-                    </p>
-                  </div>
-
-                  {/* IMPACT (VERY IMPORTANT FOR BA) */}
-                  <div className="px-4 py-3 rounded-xl bg-[#286181]/5 border border-[#286181]/10 text-sm font-medium text-[#286181]">
-                    {item.impact}
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-slate-500 text-sm leading-relaxed">
-                    {item.description}
-                  </p>
-
-                  {/* Action */}
-                  <div className="pt-2">
-                    <Button
-                      variant="ghost"
-                      className="text-slate-600 hover:text-[#286181] px-0"
-                    >
-                      View details <ExternalLink className="ml-2 w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          );
-        })}
-
-        {/* CERTIFICATES */}
-        <div className="pt-16 border-t border-slate-100">
-          <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.4em] mb-10 text-center">
-            Certificates
-          </h4>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              "English Aptis ESOL",
-              "MOS Word",
-              "MOS Excel",
-              "MOS PowerPoint",
-            ].map((cert) => (
-              <div
-                key={cert}
-                className="p-5 rounded-xl border border-slate-200 bg-white hover:border-[#286181]/30 hover:shadow-md transition-all text-center"
-              >
-                <GraduationCap className="w-5 h-5 text-slate-400 mx-auto mb-2" />
-                <div className="text-sm font-semibold text-slate-800">
-                  {cert}
-                </div>
-              </div>
-            ))}
-          </div>
+                      <p className="text-[#454745] text-sm md:text-base leading-relaxed font-medium group-hover:text-[#868685] transition-colors">
+                        {item.description}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
         </div>
+      </section>
+
+      {/* FOOTER QUOTE - Giữ vững tinh thần Bold & Clean */}
+      <section className="mt-12 text-center">
+        <p className="text-[10px] font-bold text-[#868685] uppercase tracking-[0.4em]">
+          Technical Depth — Analytical Precision
+        </p>
       </section>
     </div>
   );
