@@ -62,7 +62,7 @@ export function Navbar() {
             variant="ghost"
             className="text-[#0e0f0c] font-bold text-sm hover:bg-[#163300]/5 rounded-full h-10 px-5 transition-transform hover:scale-105 active:scale-95 shadow-none"
           >
-            <a href="/RESUME_MINH_HIEN_BA.pdf" download>
+            <a href="/CV_BUSINESS ANALYST_ NGUYEN MINH HIEN.pdf" download>
               <FileDown className="mr-1.5 h-4 w-4 text-[#9fe870]" />
               CV
             </a>
@@ -83,7 +83,7 @@ export function Navbar() {
             size="icon"
             className="text-[#0e0f0c] hover:bg-[#9fe870]/20 rounded-full w-10 h-10"
           >
-            <a href="/RESUME_MINH_HIEN_BA.pdf" download aria-label="Download CV">
+            <a href="/CV_BUSINESS ANALYST_ NGUYEN MINH HIEN.pdf" download aria-label="Download CV">
               <FileDown className="h-5 w-5" />
             </a>
           </Button>
@@ -169,7 +169,7 @@ export function Navbar() {
                     variant="outline"
                     className="w-full h-11 rounded-2xl text-sm font-bold text-[#0e0f0c] border-slate-200 shadow-none"
                   >
-                    <a href="/RESUME_MINH_HIEN_BA.pdf" download>
+                    <a href="/CV_BUSINESS ANALYST_ NGUYEN MINH HIEN.pdf" download>
                       <FileDown className="mr-2 h-4 w-4 text-[#9fe870]" />
                       Download CV
                     </a>
