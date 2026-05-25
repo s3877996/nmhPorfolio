@@ -159,8 +159,8 @@ export const PROJECTS: Project[] = [
       usecases: {
         title: "System Use Case Modeling",
         images: [
-          "/images/mttq/usecase-1.png",
-          "/images/mttq/usecase-2.png",
+          "/images/mttq/usecaseCitizen.png",
+          "/images/mttq/usecaseManagerOfSocialDepartment.png",
         ],
         description:
           "Modeled system interactions for 6 actor groups (Citizen, Content Editor, Leader, Ward Officer, Admin, MTTQ Manager) with granular permissions mapped by unit and function.",

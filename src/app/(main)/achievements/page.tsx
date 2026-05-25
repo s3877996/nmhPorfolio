@@ -5,10 +5,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import {
   ShieldAlert,
   Calculator,
-  ArrowUpRight,
   Sparkles
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 
 const ACHIEVEMENTS = [

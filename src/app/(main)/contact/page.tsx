@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { Mail, Phone, Send, Cpu, Zap, Shield, ArrowUpRight } from "lucide-react";
+import { Mail, Phone, Cpu, Zap, Shield, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -32,11 +32,11 @@ export default function HireMePage() {
     { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/hien261025", href: "https://linkedin.com/in/hien261025" },
   ];
 
-  const valueProps = [
-    { title: "Technical", label: "Infrastructure", icon: Cpu },
-    { title: "AI & LLM", label: "Innovation", icon: Zap },
-    { title: "Strategic", label: "Delivery", icon: Shield },
-  ];
+  // const valueProps = [
+  //   { title: "Technical", label: "Infrastructure", icon: Cpu },
+  //   { title: "AI & LLM", label: "Innovation", icon: Zap },
+  //   { title: "Strategic", label: "Delivery", icon: Shield },
+  // ];
 
   return (
     <div className="min-h-screen bg-white pb-24 font-sans selection:bg-[#9fe870] selection:text-[#163300]">
@@ -55,7 +55,7 @@ export default function HireMePage() {
               <div className="flex items-center gap-3">
                 <div className="h-1 w-12 bg-[#9fe870] rounded-full" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.4em] text-[#868685]">
-                  Let's Connect 
+                  Let&apos;s Connect 
                 </span>
               </div>
 
